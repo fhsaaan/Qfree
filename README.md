@@ -96,31 +96,6 @@ docker compose -f docker-compose.prod.yml up --build -d
 
 ---
 
-## Option 3: Deploy to Vercel
-
-### Option 3A: All-in-One on Vercel (Vercel Services, Beta)
-The repository root includes [`vercel.json`](vercel.json), which deploys `frontend/` (Next.js) and `backend/` (FastAPI on Fluid Compute) together in one project and routes `/api/*` and `/health` to the backend.
-
-1. Import the repository into Vercel with the **Root Directory** set to `.` (repository root).
-2. Attach a PostgreSQL integration from the **Vercel Marketplace** (for example, Neon Postgres). The backend automatically detects `DATABASE_URL` or Vercel Marketplace `POSTGRES_URL` / `POSTGRES_PRISMA_URL` connection strings.
-3. Configure environment variables in Vercel Project Settings:
-   - `ENV=production`
-   - `SECRET_KEY=<random-32+-char-secret>`
-   - `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` *(if deploying to an existing project that hits the 500 MB Python limit due to `qiskit`, `qiskit-aer`, `cirq`, and `pennylane`; new projects allow up to 5 GB by default)*
-   - Optional AI Tutor keys: `GOOGLE_API_KEY` or `OPENAI_API_KEY`
-   - Leave `NEXT_PUBLIC_API_URL` unset so browser requests automatically use same-origin `/api/*` rewrites across production and preview deployments.
-4. Run database migrations against your production Postgres database if upgrading an existing schema (`alembic upgrade head`).
-5. Deploy (`vercel --prod` or push to your Git branch).
-
-### Option 3B: Frontend on Vercel + Separate Backend Container
-1. Deploy `frontend/` to Vercel by setting **Root Directory** to `frontend`.
-2. Deploy `backend/` with [`backend/Dockerfile`](backend/Dockerfile) + managed PostgreSQL on Railway, Render, or Fly.io (`ENV=production`, strong `SECRET_KEY`, `DATABASE_URL`, and `CORS_ORIGINS=https://<your-app>.vercel.app`).
-3. Set `NEXT_PUBLIC_API_URL=https://<your-backend-domain>` in Vercel Environment Variables and deploy.
-
-> **Serverless runtime notes:** Interactive simulation (`/api/simulate-sync`), challenge grading, circuit optimization, auth, and AI Tutor work directly inside FastAPI without Redis or Celery. The legacy async `/api/simulate` queue still requires Redis + a Celery worker, and `sandbox.py` skips Docker-based arbitrary script execution when no local Docker daemon is available.
-
----
-
 ## Running Tests & Quality Checks
 
 ### Backend (`backend/`)
