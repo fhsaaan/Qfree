@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Core Redesign Palette */
+  --color-navy: #0D1B2A;
+  --color-navy-elevated: #13263A;
+  --color-navy-border: #233B54;
+  --color-primary: #1A73E8;
+  --color-primary-hover: #155EC2;
+  --color-primary-tint: #EBF3FE;
+  --color-soft-gray: #E6E9EC;
+  --color-border-subtle: #D5DBE1;
+  --color-green: #2BC48A;
+  --color-green-dark: #126345;
+  --color-green-tint: #E9F9F2;
+  --color-slate: #475569;
+  --color-red: #B42318;
+  --color-red-tint: #FEF2F2;
+  --color-amber-dark: #925700;
+  --color-amber-tint: #FEF7E6;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #E6E9EC;
+    color: #0D1B2A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1A73E8;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+  .label-caps {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .code-md {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+  .code-lg {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+}
+
+/* Light editorial prose & KaTeX containment on narrow viewports */
+.lesson-prose {
+  color: #1E293B;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.lesson-prose h1,
+.lesson-prose h2,
+.lesson-prose h3,
+.lesson-prose h4 {
+  color: #0D1B2A;
+}
+.lesson-prose strong {
+  color: #0D1B2A;
+  font-weight: 600;
+}
+.lesson-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  background-color: #0D1B2A;
+  color: #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.lesson-prose code {
+  font-family: var(--font-mono);
+}
+.lesson-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.lesson-prose .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0;
+}
+.lesson-prose ul,
+.lesson-prose ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+.lesson-prose ul {
+  list-style-type: disc;
+}
+.lesson-prose ol {
+  list-style-type: decimal;
+}
+.lesson-prose li {
+  margin: 0.35rem 0;
+}
+.lesson-prose hr {
+  border-color: #E6E9EC;
+  margin: 1.5rem 0;
+}
+.lesson-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 14px;
+}
+.lesson-prose th,
+.lesson-prose td {
+  border: 1px solid #D5DBE1;
+  padding: 8px 12px;
+  text-align: left;
+}
+.lesson-prose th {
+  background-color: #F8FAFC;
+  color: #0D1B2A;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
