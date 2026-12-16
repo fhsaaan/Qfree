@@ -5,6 +5,11 @@ from typing import Any, Dict, List, Optional
 
 from app.schemas.circuit import Circuit, Measurement, SimulationResult
 
+try:
+    from qiskit_aer import AerSimulator
+except ImportError:
+    AerSimulator = None
+
 
 def format_statevector(sv) -> List[List[float]]:
     return [[float(c.real), float(c.imag)] for c in sv]
@@ -104,9 +109,10 @@ class QiskitAdapter(BackendAdapter):
     def run(self, circuit: Circuit, shots: int, options: Optional[Dict[str, Any]] = None) -> SimulationResult:
         try:
             from qiskit import transpile
-            from qiskit_aer import AerSimulator
             from qiskit.quantum_info import Statevector
         except ImportError:
+            return SimulationResult(metadata={"error": "Qiskit or Qiskit-Aer not installed"})
+        if AerSimulator is None:
             return SimulationResult(metadata={"error": "Qiskit or Qiskit-Aer not installed"})
 
         validation_err = _validate_circuit_gates(circuit)
